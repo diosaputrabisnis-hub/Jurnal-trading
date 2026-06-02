@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Jurnal Trading - Dio Saputra | CRM & CM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', 'Monaco', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #0d1a0d 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #00ff88;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(0,0,0,0.85);
+            border-radius: 20px;
+            border: 2px solid #00ff88;
+            box-shadow: 0 0 30px rgba(0,255,136,0.2);
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            color: #00ff88;
+            text-shadow: 0 0 15px #00ff88;
+            letter-spacing: 2px;
+        }
+        
+        .header h1 span {
+            color: #ff4444;
+            text-shadow: 0 0 10px #ff4444;
+        }
+        
+        .header p {
+            color: #aaa;
+            margin-top: 10px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #00ff88;
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        /* Rules Banner */
+        .rules-banner {
+            background: rgba(0,0,0,0.8);
+            border-left: 5px solid #ff4444;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+        
+        .rules-banner h3 {
+            color: #ff4444;
+            margin-bottom: 10px;
+        }
+        
+        .rules-banner p {
+            color: #ff8888;
+            font-style: italic;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            background: #1a1a1a;
+            border: 1px solid #00ff88;
+            padding: 12px 25px;
+            border-radius: 30px;
+            color: #00ff88;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn.active {
+            background: #00ff88;
+            color: #000;
+            box-shadow: 0 0 15px #00ff88;
+        }
+        
+        .tab-btn:hover {
+            transform: scale(1.02);
+            background: #00ff88;
+            color: #000;
+        }
+        
+        /* Form Section */
+        .form-section, .journal-section {
+            background: rgba(0,0,0,0.85);
+            border: 1px solid #00ff88;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .form-section h2, .journal-section h2 {
+            margin-bottom: 20px;
+            border-left: 4px solid #00ff88;
+            padding-left: 15px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .input-group label {
+            font-size: 0.75rem;
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+        
+        .input-group input, .input-group select, .input-group textarea {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            padding: 10px;
+            border-radius: 8px;
+            color: #00ff88;
+            font-family: inherit;
+        }
+        
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: #00ff88;
+        }
+        
+        .input-group textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        
+        button {
+            background: #00ff88;
+            color: #000;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: #00cc66;
+            transform: scale(1.02);
+        }
+        
+        .btn-reset {
+            background: #ff4444;
+            margin-left: 10px;
+        }
+        
+        .btn-reset:hover {
+            background: #cc0000;
+        }
+        
+        /* Journal Cards */
+        .journal-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .trade-card {
+            background: #0a0a0a;
+            border: 1px solid #00ff88;
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        
+        .trade-card:hover {
+            box-shadow: 0 0 20px rgba(0,255,136,0.2);
+        }
+        
+        .trade-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .trade-date {
+            color: #aaa;
+            font-size: 0.8rem;
+        }
+        
+        .trade-method {
+            background: #00ff88;
+            color: #000;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        
+        .trade-result {
+            background: #333;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .trade-result.win { background: #00aa44; color: #fff; }
+        .trade-result.loss { background: #ff4444; color: #fff; }
+        
+        .trade-body {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .trade-detail {
+            background: #111;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+        
+        .trade-detail strong {
+            color: #00ff88;
+            font-size: 0.7rem;
+        }
+        
+        .trade-detail p {
+            font-size: 0.85rem;
+            word-break: break-word;
+        }
+        
+        .trade-reason {
+            background: #0d1a0d;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 10px;
+            border-left: 3px solid #00ff88;
+        }
+        
+        .trade-reason p {
+            font-size: 0.85rem;
+            color: #ccc;
+        }
+        
+        .trade-photos {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        
+        .trade-photos a {
+            color: #00ff88;
+            text-decoration: none;
+            font-size: 0.8rem;
+            border: 1px solid #00ff88;
+            padding: 5px 10px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        
+        .trade-photos a:hover {
+            background: #00ff88;
+            color: #000;
+        }
+        
+        .delete-btn {
+            background: #ff4444;
+            color: #fff;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            margin-top: 10px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(0,0,0,0.8);
+            border: 1px solid #00ff88;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .stat-card h4 {
+            font-size: 0.7rem;
+            color: #aaa;
+        }
+        
+        .stat-card .value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00ff88;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #444;
+            font-size: 0.7rem;
+        }
+        
+        @media (max-width: 768px) {
+            .trade-body {
+                grid-template-columns: 1fr;
+            }
+            .tab-btn {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📊 <span>JURNAL TRADING</span> DIO SAPUTRA</h1>
+        <p>CRM (Candle Reversal Model) | CM (Candle Continue Model)</p>
+        <div class="badge">🔥 RULES: VALID GAK BOLEH BANDEL KONTOL! 🔥</div>
+    </div>
+    
+    <div class="rules-banner">
+        <h3>⚠️ PERINGATAN⚠️</h3>
+        <p>RULES VALID GAK BOLEH BANDEL KONTOL! Ikuti metode dengan disiplin. Jangan FOMO, jangan overload, jangan entry diluar killzone!</p>
+    </div>
+    
+    <!-- Tabs -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('add')">➕ TAMBAH TRADE</button>
+        <button class="tab-btn" onclick="showTab('list')">📋 JOURNAL SAYA</button>
+        <button class="tab-btn" onclick="showTab('stats')">📈 STATISTIK</button>
+    </div>
+    
+    <!-- Stats Panel -->
+    <div id="statsPanel" class="stats" style="display: none;">
+        <div class="stat-card"><h4>🏆 TOTAL TRADE</h4><div class="value" id="totalTrades">0</div></div>
+        <div class="stat-card"><h4>✅ WIN RATE</h4><div class="value" id="winRate">0%</div></div>
+        <div class="stat-card"><h4>💰 TOTAL P&L</h4><div class="value" id="totalPL">0R</div></div>
+        <div class="stat-card"><h4>📈 BEST TRADE</h4><div class="value" id="bestTrade">0</div></div>
+        <div class="stat-card"><h4>📉 WORST TRADE</h4><div class="value" id="worstTrade">0</div></div>
+    </div>
+    
+    <!-- Form Tambah Trade -->
+    <div id="addForm" class="form-section">
+        <h2>✍️ TAMBAH TRADE BARU</h2>
+        <div class="form-grid">
+            <div class="input-group"><label>📅 TANGGAL</label><input type="date" id="tanggal"></div>
+            <div class="input-group"><label>🔄 METODE</label><select id="metode"><option value="CRM">CRM (Candle Reversal Model)</option><option value="CM">CM (Candle Continue Model)</option></select></div>
+            <div class="input-group"><label>💰 PAIR</label><input type="text" id="pair" placeholder="EUR/USD"></div>
+            <div class="input-group"><label>📈 BIAS</label><input type="text" id="bias" placeholder="FVG/OB H4 Bullish / Candle Run H4 Buy"></div>
+            <div class="input-group"><label>🎯 POI</label><input type="text" id="poi" placeholder="FVG M15 / IFVG H1"></div>
+            <div class="input-group"><label>⏰ KILLZONE</label><select id="killzone"><option value="London">London</option><option value="New York">New York</option></select></div>
+            <div class="input-group"><label>🔍 KONFIRMASI 1</label><input type="text" id="konfir1" placeholder="sweep+mss+displacement+OB M5"></div>
+            <div class="input-group"><label>🔍 KONFIRMASI 2</label><input type="text" id="konfir2" placeholder="Engulfing Candle M15"></div>
+            <div class="input-group"><label>🔄 SMT (Opsional)</label><input type="text" id="smt" placeholder="EUR/USD vs GBP/USD"></div>
+            <div class="input-group"><label>📊 RSI (Opsional)</label><input type="text" id="rsi" placeholder="RSI 25 oversold"></div>
+            <div class="input-group"><label>📐 FIBO (Opsional)</label><input type="text" id="fibo" placeholder="OTE / SDTV"></div>
+            <div class="input-group"><label>🎯 ENTRY PRICE</label><input type="number" id="entryPrice" step="0.00001" placeholder="1.08500"></div>
+            <div class="input-group"><label>🛑 STOP LOSS</label><input type="number" id="sl" step="0.00001" placeholder="1.08400"></div>
+            <div class="input-group"><label>🏁 TAKE PROFIT</label><input type="number" id="tp" step="0.00001" placeholder="1.09000"></div>
+            <div class="input-group"><label>⚠️ RISK %</label><input type="text" id="risk" placeholder="0.5%"></div>
+            <div class="input-group"><label>📊 RR</label><input type="text" id="rr" placeholder="1:2"></div>
+            <div class="input-group"><label>✅ RESULT</label><select id="result"><option value="WIN">WIN</option><option value="LOSS">LOSS</option><option value="BE">BE</option></select></div>
+            <div class="input-group"><label>💰 P&L</label><input type="text" id="pnl" placeholder="+2R / -0.5R"></div>
+            <div class="input-group"><label>📸 FOTO BEFORE (Link)</label><input type="text" id="fotoBefore" placeholder="https://ibb.co.com/..."></div>
+            <div class="input-group"><label>📸 FOTO AFTER (Link)</label><input type="text" id="fotoAfter" placeholder="https://ibb.co.com/..."></div>
+            <div class="input-group"><label>📸 FOTO MT5 (Link)</label><input type="text" id="fotoMt5" placeholder="https://ibb.co.com/..."></div>
+            <div class="input-group"><label>📝 REASON / CATATAN</label><textarea id="reason" placeholder="Contoh: Bias H4 Buy, POI FVG M15, Konfir 1 sweep+mss+displacement+OB M5, Entry OB M5, FIBO OTE, NY KILLZONE, Risk 0.5%, RR 1:2, WIN +2R"></textarea></div>
+        </div>
+        <button onclick="addTrade()">💾 SIMPAN TRADE</button>
+        <button onclick="resetAllData()" class="btn-reset">🗑️ RESET SEMUA</button>
+    </div>
+    
+    <!-- List Journal -->
+    <div id="journalList" class="journal-section" style="display: none;">
+        <h2>📋 RIWAYAT TRADE</h2>
+        <div id="journalCards" class="journal-cards"></div>
+    </div>
+    
+    <div class="footer">
+        🔥 JURNAL TRADING DIO SAPUTRA | CRM & CM METHOD | RULES: VALID GAK BOLEH BANDEL KONTOL! 🔥
+    </div>
+</div>
+
+<script>
+    let trades = [];
+    
+    // Load data dari localStorage
+    function loadData() {
+        const saved = localStorage.getItem('dio_trading_journal');
+        if (saved) {
+            trades = JSON.parse(saved);
+        } else {
+            // Data contoh dari REASON lo
+            trades = [{
+                id: Date.now(),
+                tanggal: "2026-04-07",
+                metode: "CM",
+                pair: "EURUSD",
+                bias: "H4 Buy",
+                poi: "FVG M15",
+                killzone: "New York",
+                konfir1: "sweep+mss+displacement+OB M5",
+                konfir2: "Engulfing Candle M15",
+                smt: "",
+                rsi: "",
+                fibo: "OTE",
+                entryPrice: 0,
+                sl: 0,
+                tp: 0,
+                risk: "0.5%",
+                rr: "1:2",
+                result: "WIN",
+                pnl: "+2R",
+                fotoBefore: "https://ibb.co.com/pjYtV75X",
+                fotoAfter: "https://ibb.co.com/62np0tF",
+                fotoMt5: "https://ibb.co.com/67vzSKph",
+                reason: "BIAS H4 Buy, POI FVG M15, Konfir 1 sweep+mss+displacement+OB M5, ENTRY OB M5, FIBO OTE, NY KILLZONE, Risk 0.5%, RR 1:2, WIN +2R"
+            }];
+            saveData();
+        }
+        renderJournal();
+        updateStats();
+    }
+    
+    function saveData() {
+        localStorage.setItem('dio_trading_journal', JSON.stringify(trades));
+    }
+    
+    function addTrade() {
+        const newTrade = {
+            id: Date.now(),
+            tanggal: document.getElementById('tanggal').value || new Date().toISOString().split('T')[0],
+            metode: document.getElementById('metode').value,
+            pair: document.getElementById('pair').value,
+            bias: document.getElementById('bias').value,
+            poi: document.getElementById('poi').value,
+            killzone: document.getElementById('killzone').value,
+            konfir1: document.getElementById('konfir1').value,
+            konfir2: document.getElementById('konfir2').value,
+            smt: document.getElementById('smt').value,
+            rsi: document.getElementById('rsi').value,
+            fibo: document.getElementById('fibo').value,
+            entryPrice: parseFloat(document.getElementById('entryPrice').value) || 0,
+            sl: parseFloat(document.getElementById('sl').value) || 0,
+            tp: parseFloat(document.getElementById('tp').value) || 0,
+            risk: document.getElementById('risk').value,
+            rr: document.getElementById('rr').value,
+            result: document.getElementById('result').value,
+            pnl: document.getElementById('pnl').value,
+            fotoBefore: document.getElementById('fotoBefore').value,
+            fotoAfter: document.getElementById('fotoAfter').value,
+            fotoMt5: document.getElementById('fotoMt5').value,
+            reason: document.getElementById('reason').value
+        };
+        
+        if (!newTrade.pair || !newTrade.bias || !newTrade.poi) {
+            alert('Isi Pair, Bias, dan POI dulu, Bos!');
+            return;
+        }
+        
+        trades.unshift(newTrade);
+        saveData();
+        renderJournal();
+        updateStats();
+        
+        // Reset form
+        document.getElementById('pair').value = '';
+        document.getElementById('bias').value = '';
+        document.getElementById('poi').value = '';
+        document.getElementById('konfir1').value = '';
+        document.getElementById('konfir2').value = '';
+        document.getElementById('smt').value = '';
+        document.getElementById('rsi').value = '';
+        document.getElementById('fibo').value = '';
+        document.getElementById('entryPrice').value = '';
+        document.getElementById('sl').value = '';
+        document.getElementById('tp').value = '';
+        document.getElementById('risk').value = '';
+        document.getElementById('rr').value = '';
+        document.getElementById('pnl').value = '';
+        document.getElementById('fotoBefore').value = '';
+        document.getElementById('fotoAfter').value = '';
+        document.getElementById('fotoMt5').value = '';
+        document.getElementById('reason').value = '';
+        document.getElementById('tanggal').value = new Date().toISOString().split('T')[0];
+        
+        alert('✅ Trade berhasil disimpan!');
+    }
+    
+    function deleteTrade(id) {
+        if (confirm('Hapus trade ini, Bos?')) {
+            trades = trades.filter(t => t.id !== id);
+            saveData();
+            renderJournal();
+            updateStats();
+        }
+    }
+    
+    function resetAllData() {
+        if (confirm('⚠️ Yakin reset SEMUA data? Gak bisa dibalikin!')) {
+            trades = [];
+            saveData();
+            renderJournal();
+            updateStats();
+        }
+    }
+    
+    function renderJournal() {
+        const container = document.getElementById('journalCards');
+        if (trades.length === 0) {
+            container.innerHTML = '<p style="text-align:center;">Belum ada trade. Tambahkan trade baru! 🔥</p>';
+            return;
+        }
+        
+        container.innerHTML = '';
+        trades.forEach(trade => {
+            const card = document.createElement('div');
+            card.className = 'trade-card';
+            card.innerHTML = `
+                <div class="trade-header">
+                    <span class="trade-date">📅 ${trade.tanggal}</span>
+                    <span class="trade-method">${trade.metode}</span>
+                    <span class="trade-result ${trade.result === 'WIN' ? 'win' : (trade.result === 'LOSS' ? 'loss' : '')}">${trade.result} ${trade.pnl}</span>
+                </div>
+                <div class="trade-body">
+                    <div class="trade-detail"><strong>💰 PAIR</strong><p>${trade.pair}</p></div>
+                    <div class="trade-detail"><strong>📈 BIAS</strong><p>${trade.bias}</p></div>
+                    <div class="trade-detail"><strong>🎯 POI</strong><p>${trade.poi}</p></div>
+                    <div class="trade-detail"><strong>⏰ KILLZONE</strong><p>${trade.killzone}</p></div>
+                    <div class="trade-detail"><strong>🔍 KONFIR 1</strong><p>${trade.konfir1}</p></div>
+                    <div class="trade-detail"><strong>🔍 KONFIR 2</strong><p>${trade.konfir2}</p></div>
+                    <div class="trade-detail"><strong>🔄 SMT</strong><p>${trade.smt || '-'}</p></div>
+                    <div class="trade-detail"><strong>📊 RSI/FIBO</strong><p>RSI: ${trade.rsi || '-'} | Fibo: ${trade.fibo || '-'}</p></div>
+                    <div class="trade-detail"><strong>⚠️ RISK / RR</strong><p>Risk: ${trade.risk} | RR: ${trade.rr}</p></div>
+                </div>
+                <div class="trade-reason">
+                    <strong>📝 REASON / ANALISA:</strong>
+                    <p>${trade.reason || '-'}</p>
+                </div>
+                ${(trade.fotoBefore || trade.fotoAfter || trade.fotoMt5) ? `
+                <div class="trade-photos">
+                    ${trade.fotoBefore ? `<a href="${trade.fotoBefore}" target="_blank">📸 FOTO BEFORE</a>` : ''}
+                    ${trade.fotoAfter ? `<a href="${trade.fotoAfter}" target="_blank">📸 FOTO AFTER</a>` : ''}
+                    ${trade.fotoMt5 ? `<a href="${trade.fotoMt5}" target="_blank">📸 FOTO MT5</a>` : ''}
+                </div>
+                ` : ''}
+                <button class="delete-btn" onclick="deleteTrade(${trade.id})">🗑️ HAPUS</button>
+            `;
+            container.appendChild(card);
+        });
+    }
+    
+    function updateStats() {
+        const total = trades.length;
+        if (total === 0) {
+            document.getElementById('totalTrades').innerText = '0';
+            document.getElementById('winRate').innerText = '0%';
+            document.getElementById('totalPL').innerHTML = '0R';
+            document.getElementById('bestTrade').innerHTML = '0';
+            document.getElementById('worstTrade').innerHTML = '0';
+            return;
+        }
+        
+        const wins = trades.filter(t => t.result === 'WIN').length;
+        const winRate = (wins / total * 100).toFixed(1);
+        
+        let totalR = 0;
+        let best = -Infinity, worst = Infinity;
+        trades.forEach(t => {
+            let rVal = 0;
+            if (t.pnl) {
+                const match = t.pnl.match(/([+-]?\d+\.?\d*)/);
+                if (match) rVal = parseFloat(match[1]);
+            }
+            totalR += rVal;
+            if (rVal > best) best = rVal;
+            if (rVal < worst) worst = rVal;
+        });
+        
+        document.getElementById('totalTrades').innerText = total;
+        document.getElementById('winRate').innerHTML = `${winRate}%`;
+        document.getElementById('totalPL').innerHTML = `${totalR > 0 ? '+' : ''}${totalR}R`;
+        document.getElementById('bestTrade').innerHTML = `+${best}R`;
+        document.getElementById('worstTrade').innerHTML = `${worst}R`;
+    }
+    
+    function showTab(tab) {
+        document.getElementById('addForm').style.display = tab === 'add' ? 'block' : 'none';
+        document.getElementById('journalList').style.display = tab === 'list' ? 'block' : 'none';
+        document.getElementById('statsPanel').style.display = tab === 'stats' ? 'grid' : 'none';
+        
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        if (tab === 'add') document.querySelector('.tab-btn:first-child').classList.add('active');
+        else if (tab === 'list') document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+        else document.querySelector('.tab-btn:nth-child(3)').classList.add('active');
+        
+        if (tab === 'list') renderJournal();
+        if (tab === 'stats') updateStats();
+    }
+    
+    // Set tanggal hari ini
+    document.getElementById('tanggal').value = new Date().toISOString().split('T')[0];
+    
+    // Load data
+    loadData();
+</script>
+</body>
+</html>
